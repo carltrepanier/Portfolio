@@ -16,9 +16,13 @@ Tous les textes sont dans `src/content`, avec une version `fr` et une version `e
 
 - `site.js` : menus, titres, formulaire et référencement
 - `partners.js` : agences partenaires et autres collaborations
-- `services.js`, `projects.js`, `testimonials.js`, `technologies.js`
+- `services.js`, `projects.js`, `testimonials.js`, `technologies.js`, `faq.js`
 
 Pour ajouter un projet, déposer une image WebP de 1200 x 624 px dans `src/assets/projects`, puis copier un bloc de `projects.js`.
+
+## Référencement
+
+Le titre et la description de chaque langue sont dans `site.js`. Le plan du site et les données structurées (`src/structured-data.js`) sont générés à partir du contenu pendant `npm run build`. Les profils publics (GitHub, LinkedIn) se déclarent dans `PROFILES`, dans `site.js`.
 
 ## Formulaire de contact
 

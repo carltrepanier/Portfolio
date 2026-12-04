@@ -1,0 +1,53 @@
+// Chaque réponse doit se comprendre seule : c'est ce que citent les moteurs de recherche et les IA.
+export const faq = [
+	{
+		question: {
+			fr: 'Quels mandats une agence peut-elle vous confier ?',
+			en: 'What work can an agency hand you?',
+		},
+		answer: {
+			fr: "Le développement d'un site WordPress ou Next.js, une application web ou mobile, la maintenance de sites existants ou un renfort ponctuel pour votre équipe. Je travaille comme développeur web pigiste.",
+			en: 'Building a WordPress or Next.js site, a web or mobile application, maintaining existing sites, or short-term support for your team. I work as a freelance web developer.',
+		},
+	},
+	{
+		question: {
+			fr: 'Pouvez-vous reprendre un site WordPress déjà en ligne ?',
+			en: 'Can you take over an existing WordPress site?',
+		},
+		answer: {
+			fr: "Oui. Je fais les mises à jour, les corrections et l'ajout de pages, et j'améliore la performance et la sécurité. C'est le type de travail que je fais avec Mango Lab pour la Chambre de commerce de Memphrémagog, l'ITAQ, Le Fil et Toi Moi Bébé.",
+			en: 'Yes. I handle updates, fixes and new pages, and improve performance and security. This is the kind of work I do with Mango Lab for the Memphrémagog chamber of commerce, ITAQ, Le Fil and Toi Moi Bébé.',
+		},
+	},
+	{
+		question: {
+			fr: 'Avec quelles technologies travaillez-vous ?',
+			en: 'Which technologies do you work with?',
+		},
+		answer: {
+			fr: 'WordPress et PHP pour les sites, Laravel, Vue.js, React, Next.js et Node.js pour les applications, et Payload comme gestionnaire de contenu avec Next.js.',
+			en: 'WordPress and PHP for websites, Laravel, Vue.js, React, Next.js and Node.js for applications, and Payload as the content management system with Next.js.',
+		},
+	},
+	{
+		question: {
+			fr: 'Avec quelles agences avez-vous travaillé ?',
+			en: 'Which agencies have you worked with?',
+		},
+		answer: {
+			fr: "Mes agences partenaires sont Mango Lab, depuis avril 2024, et Le Département Marketing. J'ai aussi collaboré avec Adssys, Bonheur en vrac et Hébert Communication.",
+			en: "My partner agencies are Mango Lab, since April 2024, and Le Département Marketing. I've also worked with Adssys, Bonheur en vrac and Hébert Communication.",
+		},
+	},
+	{
+		question: {
+			fr: 'Comment commencer un mandat avec vous ?',
+			en: 'How do we start a project with you?',
+		},
+		answer: {
+			fr: "Écrivez-moi avec le formulaire ci-dessous en décrivant le mandat, vos échéances et l'équipe en place.",
+			en: 'Write to me using the form below and describe the work, your deadlines and the team in place.',
+		},
+	},
+];

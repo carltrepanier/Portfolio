@@ -1,9 +1,9 @@
 export const services = [
 	{
-		title: { fr: 'Sites web', en: 'Websites' },
+		title: { fr: 'Sites WordPress et Next.js', en: 'WordPress and Next.js websites' },
 		text: {
-			fr: 'Intégration de vos maquettes en sites adaptés à tous les écrans, avec WordPress ou avec Next.js et Sanity.',
-			en: 'Your designs turned into responsive websites, with WordPress or with Next.js and Sanity.',
+			fr: 'Intégration de vos maquettes en sites adaptés à tous les écrans, avec WordPress ou avec Next.js et Payload.',
+			en: 'Your designs turned into responsive websites, with WordPress or with Next.js and Payload.',
 		},
 	},
 	{
@@ -14,14 +14,14 @@ export const services = [
 		},
 	},
 	{
-		title: { fr: 'Maintenance', en: 'Maintenance' },
+		title: { fr: 'Maintenance de sites WordPress', en: 'WordPress site maintenance' },
 		text: {
-			fr: 'Mises à jour, corrections, performance et sécurité des sites que vous avez déjà en ligne.',
-			en: 'Updates, fixes, performance and security for the sites you already have online.',
+			fr: 'Mises à jour, corrections, performance et sécurité des sites WordPress que vous avez déjà en ligne.',
+			en: 'Updates, fixes, performance and security for the WordPress sites you already have online.',
 		},
 	},
 	{
-		title: { fr: 'Renfort sur un mandat', en: 'Extra hands on a project' },
+		title: { fr: 'Renfort de développement', en: 'Extra development capacity' },
 		text: {
 			fr: "Un développeur de plus quand votre équipe déborde ou qu'il vous manque une expertise.",
 			en: 'One more developer when your team is at capacity or missing a skill.',

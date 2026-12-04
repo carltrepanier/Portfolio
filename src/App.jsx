@@ -1,5 +1,6 @@
 import About from './components/About';
 import Contact from './components/Contact';
+import Faq from './components/Faq';
 import Footer from './components/Footer';
 import Hero from './components/Hero';
 import Navbar from './components/Navbar';
@@ -25,6 +26,7 @@ export default function App({ lang }) {
 				<Projects lang={lang} t={t.projects} />
 				<Testimonials lang={lang} t={t.testimonials} />
 				<About t={t.about} />
+				<Faq lang={lang} t={t.faq} />
 				<Contact t={t.contact} />
 			</main>
 			<Footer t={t.footer} />
