@@ -9,7 +9,7 @@ export default function Partners({ lang, t }) {
 				</h2>
 				<ul className='mt-6 grid gap-8 md:grid-cols-2 md:gap-12'>
 					{partners.map(({ name, logo, since, role }) => (
-						<li key={name} className='flex items-start gap-5'>
+						<li key={name} className='reveal flex items-start gap-5'>
 							{logo && (
 								<img src={logo} alt='' width='64' height='64' className='size-16 rounded-lg' />
 							)}

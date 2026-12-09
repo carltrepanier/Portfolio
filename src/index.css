@@ -161,6 +161,120 @@
 	}
 }
 
+/* Ordinateur : plus de mouvement, toujours désactivé si le visiteur réduit les animations. */
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+	/* Accueil : les éléments arrivent l'un après l'autre. */
+	.hero-in {
+		animation: none;
+	}
+
+	.hero-in > h1 > span,
+	.hero-in > p,
+	.hero-in > div {
+		animation: rise-far 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s backwards;
+	}
+
+	.hero-in > h1 > span:last-child {
+		animation-delay: 0.25s;
+	}
+
+	.hero-in > p {
+		animation-delay: 0.4s;
+	}
+
+	.hero-in > div {
+		animation-delay: 0.55s;
+	}
+
+	.hero-name {
+		background: linear-gradient(100deg, var(--color-violet) 35%, #d9c8ff 50%, var(--color-violet) 65%) 0 0 / 300% 100%;
+		background-clip: text;
+		color: transparent;
+		animation: shine 7s ease-in-out 1s infinite;
+	}
+
+	.hero-waves {
+		animation:
+			waves-in 1.6s ease-out backwards,
+			drift 24s ease-in-out 1.6s infinite alternate;
+	}
+
+	/* Au défilement, les apparitions sont jouées par src/motion.js. */
+	.reveal {
+		animation: none;
+	}
+}
+
+/* Survol, seulement avec une souris. */
+@media (min-width: 64rem) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.button {
+		transition:
+			background-color 0.2s,
+			border-color 0.2s,
+			transform 0.25s,
+			box-shadow 0.25s;
+	}
+
+	.button:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 12px 28px -14px rgb(145 94 255 / 0.8);
+	}
+
+	.nav-link {
+		background: linear-gradient(currentColor, currentColor) no-repeat 0 72% / 0 2px;
+		transition:
+			color 0.2s,
+			background-size 0.3s;
+	}
+
+	.nav-link:hover {
+		background-size: 100% 2px;
+	}
+
+	.project-card img {
+		transition:
+			transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+			border-color 0.4s,
+			box-shadow 0.4s;
+	}
+
+	.project-card:hover img {
+		transform: translateY(-6px);
+		border-color: rgb(179 146 255 / 0.6);
+		box-shadow: 0 24px 48px -24px rgb(145 94 255 / 0.7);
+	}
+
+	.card-hover {
+		transition:
+			transform 0.3s,
+			border-color 0.3s;
+	}
+
+	.card-hover:hover {
+		transform: translateY(-4px);
+		border-color: rgb(179 146 255 / 0.5);
+	}
+
+	.service-row h3 {
+		transition:
+			color 0.25s,
+			transform 0.25s;
+	}
+
+	.service-row:hover h3 {
+		color: var(--color-violet-soft);
+		transform: translateX(0.5rem);
+	}
+
+	.tech-item svg {
+		transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+	}
+
+	.tech-item:hover svg {
+		transform: scale(1.25) rotate(-8deg);
+	}
+}
+
 @keyframes rise {
 	from {
 		opacity: 0.2;
@@ -171,5 +285,31 @@
 @keyframes drift {
 	to {
 		transform: translate(-1.5%, 2%) rotate(3deg);
+	}
+}
+
+@keyframes rise-far {
+	from {
+		opacity: 0;
+		transform: translateY(3rem);
+	}
+}
+
+
+@keyframes waves-in {
+	from {
+		opacity: 0;
+		transform: scale(0.94);
+	}
+}
+
+@keyframes shine {
+	0%,
+	60% {
+		background-position: 100% 0;
+	}
+
+	100% {
+		background-position: 0 0;
 	}
 }

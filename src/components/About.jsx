@@ -16,7 +16,7 @@ export default function About({ t }) {
 					<h3 className='text-2xl font-extrabold'>{t.techTitle}</h3>
 					<ul className='mt-6 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3'>
 						{technologies.map(({ name, path }) => (
-							<li key={name} className='flex items-center gap-3'>
+							<li key={name} className='tech-item reveal flex items-center gap-3'>
 								<svg viewBox='0 0 24 24' className='size-6 shrink-0 fill-violet-soft' aria-hidden='true'>
 									<path d={path} />
 								</svg>

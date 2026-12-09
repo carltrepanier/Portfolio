@@ -26,5 +26,10 @@ Le titre et la description de chaque langue sont dans `site.js`. Le plan du site
 
 ## Formulaire de contact
 
-Le formulaire utilise EmailJS. Ces variables doivent être définies dans `.env` et sur Vercel :
-`VITE_APP_EMAILJS_SERVICE_ID`, `VITE_APP_EMAILJS_TEMPLATE_ID`, `VITE_APP_EMAILJS_PUBLIC_KEY`, `VITE_APP_EMAILJS_TO_NAME` et `VITE_APP_EMAILJS_TO_EMAIL`.
+Le formulaire envoie les messages avec [Resend](https://resend.com), par la fonction `api/contact.js` (une fonction Vercel). La clé ne quitte jamais le serveur. Ces variables doivent être définies dans `.env` et dans les variables d'environnement de Vercel :
+
+- `RESEND_API_KEY` : clé Resend, idéalement limitée à l'envoi pour le domaine `carltrepanier.net` ;
+- `CONTACT_TO_EMAIL` : adresse qui reçoit les messages ;
+- `CONTACT_FROM_EMAIL` : adresse d'envoi, sur un domaine vérifié dans Resend.
+
+En développement, `npm run dev` sert aussi `/api/contact`. Les robots sont filtrés par un champ caché et un délai minimal de remplissage.

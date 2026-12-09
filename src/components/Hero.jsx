@@ -13,7 +13,7 @@ export default function Hero({ t }) {
 			<div className='wrap hero-in flex min-h-[min(44rem,calc(100svh-11rem))] flex-col justify-center py-20'>
 				<h1 className='font-extrabold'>
 					<span className='block max-w-[11em] text-[clamp(2.75rem,7.4vw,5.75rem)] leading-[1.14] tracking-[-0.02em]'>
-						{t.hello} <span className='text-violet'>{t.name}</span>
+						{t.hello} <span className='hero-name text-violet'>{t.name}</span>
 					</span>{' '}
 					<span className='mt-6 block text-2xl leading-tight font-semibold sm:text-3xl'>
 						{t.role}

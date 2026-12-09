@@ -1,3 +1,4 @@
+import leDepartementMarketing from '../assets/partners/le-departement-marketing.svg';
 import mangoLab from '../assets/partners/mango-lab.webp';
 
 // Agences récurrentes. `logo`, `since` et `role` sont facultatifs.
@@ -12,8 +13,13 @@ export const partners = [
 		},
 	},
 	{
-		// À compléter : logo, date de début et rôle.
 		name: 'Le Département Marketing',
+		logo: leDepartementMarketing,
+		since: { fr: 'Depuis février 2026', en: 'Since February 2026' },
+		role: {
+			fr: "Développement de sites WordPress et d'applications Next.js.",
+			en: 'Development of WordPress sites and Next.js applications.',
+		},
 	},
 ];
 

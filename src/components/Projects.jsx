@@ -21,7 +21,7 @@ export default function Projects({ lang, t }) {
 
 				<ul className='mt-14 grid gap-x-10 gap-y-16 md:grid-cols-2'>
 					{projects.map((project) => (
-						<li key={project.name} className='reveal flex flex-col'>
+						<li key={project.name} className='project-card reveal flex flex-col'>
 							<img
 								src={project.image}
 								alt={`${t.imageAlt} ${project.name}`}
@@ -60,7 +60,7 @@ export default function Projects({ lang, t }) {
 					{otherProjects.map((project) => (
 						<li
 							key={project.name}
-							className='grid items-center gap-x-8 gap-y-3 py-6 sm:grid-cols-[9rem_1fr] lg:grid-cols-[9rem_1fr_auto]'
+							className='reveal grid items-center gap-x-8 gap-y-3 py-6 sm:grid-cols-[9rem_1fr] lg:grid-cols-[9rem_1fr_auto]'
 						>
 							<img
 								src={project.image}

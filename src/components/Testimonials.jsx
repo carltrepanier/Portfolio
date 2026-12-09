@@ -10,7 +10,7 @@ export default function Testimonials({ lang, t }) {
 					{testimonials.map(({ name, role, company, image, text }) => (
 						<figure
 							key={name}
-							className='mb-6 break-inside-avoid rounded-xl border border-line bg-panel p-7'
+							className='card-hover reveal mb-6 break-inside-avoid rounded-xl border border-line bg-panel p-7'
 						>
 							<blockquote>
 								<p>{lang === 'fr' ? <>«&nbsp;{text.fr}&nbsp;»</> : <>“{text.en}”</>}</p>

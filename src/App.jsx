@@ -8,10 +8,14 @@ import Partners from './components/Partners';
 import Projects from './components/Projects';
 import Services from './components/Services';
 import Testimonials from './components/Testimonials';
+import { useEffect } from 'react';
 import { site } from './content/site';
+import { startReveals } from './motion';
 
 export default function App({ lang }) {
 	const t = site[lang];
+
+	useEffect(() => startReveals(), []);
 
 	return (
 		<>
@@ -27,7 +31,7 @@ export default function App({ lang }) {
 				<Testimonials lang={lang} t={t.testimonials} />
 				<About t={t.about} />
 				<Faq lang={lang} t={t.faq} />
-				<Contact t={t.contact} />
+				<Contact lang={lang} t={t.contact} />
 			</main>
 			<Footer t={t.footer} />
 		</>

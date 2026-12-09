@@ -1,9 +1,12 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-const env = import.meta.env;
-
-export default function Contact({ t }) {
+export default function Contact({ lang, t }) {
 	const [status, setStatus] = useState('idle');
+	const openedAt = useRef(0);
+
+	useEffect(() => {
+		openedAt.current = Date.now();
+	}, []);
 
 	const handleSubmit = async (event) => {
 		event.preventDefault();
@@ -13,19 +16,16 @@ export default function Contact({ t }) {
 		setStatus('sending');
 
 		try {
-			const { send } = await import('@emailjs/browser');
-			await send(
-				env.VITE_APP_EMAILJS_SERVICE_ID,
-				env.VITE_APP_EMAILJS_TEMPLATE_ID,
-				{
-					from_name: data.get('name'),
-					to_name: env.VITE_APP_EMAILJS_TO_NAME,
-					from_email: data.get('email'),
-					to_email: env.VITE_APP_EMAILJS_TO_EMAIL,
-					message: data.get('message'),
-				},
-				{ publicKey: env.VITE_APP_EMAILJS_PUBLIC_KEY },
-			);
+			const response = await fetch('/api/contact', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({
+					...Object.fromEntries(data),
+					lang,
+					elapsed: Date.now() - openedAt.current,
+				}),
+			});
+			if (!response.ok) throw new Error(`Contact : erreur ${response.status}`);
 			form.reset();
 			setStatus('success');
 		} catch (error) {
@@ -43,23 +43,28 @@ export default function Contact({ t }) {
 				</div>
 
 				<form onSubmit={handleSubmit} className='grid gap-6'>
+					{/* Piège à robots : invisible et ignoré par les visiteurs. */}
+					<div aria-hidden='true' className='absolute -left-[9999px] h-px w-px overflow-hidden'>
+						<label htmlFor='website'>Website</label>
+						<input id='website' name='website' type='text' tabIndex={-1} autoComplete='off' />
+					</div>
 					<div>
 						<label htmlFor='name' className='mb-2 block font-medium'>
 							{t.name}
 						</label>
-						<input id='name' name='name' type='text' autoComplete='name' required className='field' />
+						<input id='name' name='name' type='text' autoComplete='name' required maxLength={100} className='field' />
 					</div>
 					<div>
 						<label htmlFor='email' className='mb-2 block font-medium'>
 							{t.email}
 						</label>
-						<input id='email' name='email' type='email' autoComplete='email' required className='field' />
+						<input id='email' name='email' type='email' autoComplete='email' required maxLength={254} className='field' />
 					</div>
 					<div>
 						<label htmlFor='message' className='mb-2 block font-medium'>
 							{t.message}
 						</label>
-						<textarea id='message' name='message' rows={6} required className='field resize-y' />
+						<textarea id='message' name='message' rows={6} required maxLength={5000} className='field resize-y' />
 					</div>
 					<div>
 						<button

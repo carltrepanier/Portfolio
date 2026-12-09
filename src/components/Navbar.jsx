@@ -61,7 +61,7 @@ export default function Navbar({ lang, t }) {
 									<a
 										href={`#${link.id}`}
 										onClick={() => setOpen(false)}
-										className='flex min-h-12 items-center font-medium text-mist hover:text-white'
+										className='nav-link flex min-h-12 items-center font-medium text-mist hover:text-white'
 									>
 										{link.title}
 									</a>
