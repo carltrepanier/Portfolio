@@ -1,3 +1,7 @@
+import { otherAgencies, partners } from './partners';
+
+const list = (lang, items) => new Intl.ListFormat(lang, { type: 'conjunction' }).format(items);
+
 // Chaque réponse doit se comprendre seule : c'est ce que citent les moteurs de recherche et les IA.
 export const faq = [
 	{
@@ -36,8 +40,8 @@ export const faq = [
 			en: 'Which agencies have you worked with?',
 		},
 		answer: {
-			fr: "Mes agences partenaires sont Mango Lab, depuis avril 2024, et Le Département Marketing. J'ai aussi collaboré avec Adssys, Bonheur en vrac et Hébert Communication.",
-			en: "My partner agencies are Mango Lab, since April 2024, and Le Département Marketing. I've also worked with Adssys, Bonheur en vrac and Hébert Communication.",
+			fr: `Mes agences partenaires sont ${list('fr', partners.map((partner) => partner.name))}. J'ai aussi collaboré avec ${list('fr', otherAgencies)}.`,
+			en: `My partner agencies are ${list('en', partners.map((partner) => partner.name))}. I've also worked with ${list('en', otherAgencies)}.`,
 		},
 	},
 	{
