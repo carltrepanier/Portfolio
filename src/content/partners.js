@@ -24,4 +24,14 @@ export const partners = [
 ];
 
 // Collaborations ponctuelles : le nom seulement.
-export const otherAgencies = ['Adssys', 'Bonheur en vrac', 'Hébert Communication'];
+export const otherAgencies = [
+	'Adssys',
+	'Agence Leadstream',
+	'Attitude Marketing',
+	'Bonheur en vrac',
+	'Catapulte Communication',
+	'Destination Web',
+	'Elmire',
+	'Erod agence créative',
+	'WebLoft',
+];
