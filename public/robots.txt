@@ -1,0 +1,6 @@
+# Tous les robots sont bienvenus, y compris ceux des moteurs IA
+# (OAI-SearchBot, GPTBot, ClaudeBot, PerplexityBot, Google-Extended, etc.).
+User-agent: *
+Allow: /
+
+Sitemap: https://www.carltrepanier.net/sitemap.xml

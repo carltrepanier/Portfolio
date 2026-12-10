@@ -1,15 +1,25 @@
-import { inject } from "@vercel/analytics";
-import { createRoot } from "react-dom/client";
-import React from "react";
-import App from "./App.jsx";
-import "./index.css";
-import "./i18n";
+import { inject } from '@vercel/analytics';
+import { StrictMode } from 'react';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import App from './App';
+import { site } from './content/site';
+import './index.css';
 
 inject();
 
-const root = createRoot(document.getElementById("root"));
-root.render(
-	<React.StrictMode>
-		<App />
-	</React.StrictMode>
+const lang = /^\/en(\/|$)/.test(window.location.pathname) ? 'en' : 'fr';
+const root = document.getElementById('root');
+const app = (
+	<StrictMode>
+		<App lang={lang} />
+	</StrictMode>
 );
+
+if (root.firstElementChild) {
+	hydrateRoot(root, app);
+} else {
+	// En développement, la page n'est pas prérendue.
+	document.documentElement.lang = lang;
+	document.title = site[lang].meta.title;
+	createRoot(root).render(app);
+}

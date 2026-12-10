@@ -1,33 +1,31 @@
-/* eslint-disable react-refresh/only-export-components */
-import { motion } from "framer-motion";
-import { styles } from "../styles";
-import { fadeIn, textVariant } from "../utils/motion";
-import { SectionWrapper } from "../hoc";
+import { technologies } from '../content/technologies';
 
-const About = () => {
+export default function About({ t }) {
 	return (
-		<>
-			<motion.div variants={textVariant()} initial="hidden" whileInView="show">
-				<p className={`${styles.sectionSubText}`}>À propos</p>
-				<h2 className={`${styles.sectionHeadText}`}>Qui suis-je?</h2>
-			</motion.div>
-
-			<motion.p
-				variants={fadeIn("", "", 0.5, 1)}
-				initial="hidden"
-				whileInView="show"
-				className="mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]"
-			>
-				Je suis un développeur web compétent avec de l&apos;expérience en
-				TypeScript et JavaScript, et une expertise dans des frameworks comme
-				Next.js, React, Node.js et Three.js. Je peux aussi faire des sites web
-				avec WordPress et Sanity (un CMS pour Next.js). J&apos;apprend
-				rapidement et je collabore étroitement avec les clients pour créer des
-				solutions efficaces, évolutives et conviviales qui résolvent des
-				problèmes réels. Travaillons ensemble pour donner vie à vos idées!
-			</motion.p>
-		</>
+		<section id='a-propos' className='section border-t border-line'>
+			<div className='wrap grid gap-14 lg:grid-cols-2 lg:gap-20'>
+				<div>
+					<h2 className='section-title'>{t.title}</h2>
+					<div className='mt-6 max-w-xl space-y-5 text-lg text-mist'>
+						{t.paragraphs.map((paragraph) => (
+							<p key={paragraph}>{paragraph}</p>
+						))}
+					</div>
+				</div>
+				<div>
+					<h3 className='text-2xl font-extrabold'>{t.techTitle}</h3>
+					<ul className='mt-6 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3'>
+						{technologies.map(({ name, path }) => (
+							<li key={name} className='tech-item reveal flex items-center gap-3'>
+								<svg viewBox='0 0 24 24' className='size-6 shrink-0 fill-violet-soft' aria-hidden='true'>
+									<path d={path} />
+								</svg>
+								{name}
+							</li>
+						))}
+					</ul>
+				</div>
+			</div>
+		</section>
 	);
-};
-
-export default SectionWrapper(About, "a-propos");
+}

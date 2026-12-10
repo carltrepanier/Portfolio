@@ -1,142 +1,86 @@
-/* eslint-disable react-refresh/only-export-components */
-import { useRef, useState } from "react";
-import { motion } from "framer-motion";
-import { styles } from "../styles";
-import { EarthCanvas } from "./canvas";
-import { SectionWrapper } from "../hoc";
-import { slideIn } from "../utils/motion";
-import emailjs from "@emailjs/browser";
+import { useEffect, useRef, useState } from 'react';
 
-const Contact = () => {
-	const formRef = useRef();
-	const [form, setForm] = useState({
-		name: "",
-		email: "",
-		message: "",
-	});
+export default function Contact({ lang, t }) {
+	const [status, setStatus] = useState('idle');
+	const openedAt = useRef(0);
 
-	const [loading, setLoading] = useState(false);
+	useEffect(() => {
+		openedAt.current = Date.now();
+	}, []);
 
-	const handleChange = (e) => {
-		const { target } = e;
-		const { name, value } = target;
+	const handleSubmit = async (event) => {
+		event.preventDefault();
+		if (status === 'sending') return;
+		const form = event.currentTarget;
+		const data = new FormData(form);
+		setStatus('sending');
 
-		setForm({
-			...form,
-			[name]: value,
-		});
-	};
-
-	const handleSubmit = (e) => {
-		e.preventDefault();
-		setLoading(true);
-
-		emailjs
-			.send(
-				import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
-				import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
-				{
-					from_name: form.name,
-					to_name: import.meta.env.VITE_APP_EMAILJS_TO_NAME,
-					from_email: form.email,
-					to_email: import.meta.env.VITE_APP_EMAILJS_TO_EMAIL,
-					message: form.message,
-				},
-				import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY
-			)
-			.then(
-				() => {
-					setLoading(false);
-					alert("Merci. Je vous contacterai dès que possible.");
-
-					setForm({
-						name: "",
-						email: "",
-						message: "",
-					});
-				},
-				(error) => {
-					setLoading(false);
-					console.error(error);
-
-					alert("Un problème est survenu. Veillez réessayer de nouveau.");
-				}
-			);
+		try {
+			const response = await fetch('/api/contact', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({
+					...Object.fromEntries(data),
+					lang,
+					elapsed: Date.now() - openedAt.current,
+				}),
+			});
+			if (!response.ok) throw new Error(`Contact : erreur ${response.status}`);
+			form.reset();
+			setStatus('success');
+		} catch (error) {
+			console.error(error);
+			setStatus('error');
+		}
 	};
 
 	return (
-		<div
-			className={`xl:mt-12 flex xl:flex-row flex-col-reverse gap-10 overflow-hidden`}
-		>
-			<motion.div
-				variants={slideIn("left", "tween", 0.2, 1)}
-				initial="hidden"
-				whileInView="show"
-				className="flex-[0.75] bg-black-100 p-8 rounded-2xl"
-			>
-				<p className={`${styles.sectionSubText}`}>Entrons en contact</p>
-				<h3 className={`${styles.sectionHeadText}`}>Contact.</h3>
+		<section id='contact' className='section border-t border-line bg-panel'>
+			<div className='wrap grid gap-12 lg:grid-cols-2 lg:gap-20'>
+				<div>
+					<h2 className='section-title'>{t.title}</h2>
+					<p className='mt-5 max-w-md text-lg text-mist'>{t.intro}</p>
+				</div>
 
-				<form
-					ref={formRef}
-					onSubmit={handleSubmit}
-					className="mt-12 flex flex-col gap-8"
-				>
-					<label className="flex flex-col">
-						<span className="text-white font-medium mb-4">Votre nom</span>
-						<input
-							required
-							type="text"
-							name="name"
-							value={form.name}
-							onChange={handleChange}
-							className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium"
-						/>
-					</label>
-
-					<label className="flex flex-col">
-						<span className="text-white font-medium mb-4">Votre courriel</span>
-						<input
-							required
-							type="email"
-							name="email"
-							value={form.email}
-							onChange={handleChange}
-							className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium"
-						/>
-					</label>
-
-					<label className="flex flex-col">
-						<span className="text-white font-medium mb-4">Votre message</span>
-						<textarea
-							required
-							rows={7}
-							name="message"
-							value={form.message}
-							onChange={handleChange}
-							className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium h-56 resize-none"
-						/>
-					</label>
-
-					<button
-						type="submit"
-						className="bg-tertiary py-3 px-8 rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-primary"
-					>
-						{loading ? "Envoi en cours..." : "Envoyer"}
-					</button>
+				<form onSubmit={handleSubmit} className='grid gap-6'>
+					{/* Piège à robots : invisible et ignoré par les visiteurs. */}
+					<div aria-hidden='true' className='absolute -left-[9999px] h-px w-px overflow-hidden'>
+						<label htmlFor='website'>Website</label>
+						<input id='website' name='website' type='text' tabIndex={-1} autoComplete='off' />
+					</div>
+					<div>
+						<label htmlFor='name' className='mb-2 block font-medium'>
+							{t.name}
+						</label>
+						<input id='name' name='name' type='text' autoComplete='name' required maxLength={100} className='field' />
+					</div>
+					<div>
+						<label htmlFor='email' className='mb-2 block font-medium'>
+							{t.email}
+						</label>
+						<input id='email' name='email' type='email' autoComplete='email' required maxLength={254} className='field' />
+					</div>
+					<div>
+						<label htmlFor='message' className='mb-2 block font-medium'>
+							{t.message}
+						</label>
+						<textarea id='message' name='message' rows={6} required maxLength={5000} className='field resize-y' />
+					</div>
+					<div>
+						<button
+							type='submit'
+							aria-disabled={status === 'sending'}
+							className='button button-primary w-full sm:w-auto'
+						>
+							{status === 'sending' ? t.sending : t.send}
+						</button>
+						<p role='status' className='mt-4 min-h-7 font-medium'>
+							{status === 'success' && t.success}
+							{status === 'error' && <span className='text-[#ffb4b4]'>{t.error}</span>}
+						</p>
+					</div>
 				</form>
-			</motion.div>
-
-			<motion.div
-				variants={slideIn("right", "tween", 0.2, 1)}
-				initial="hidden"
-				whileInView="show"
-				className="xl:flex-1 xl:h-auto md:h-[550px] h-[350px]"
-			>
-				<EarthCanvas />
-			</motion.div>
-		</div>
+			</div>
+		</section>
 	);
-};
-
-export default SectionWrapper(Contact, "contact");
+}

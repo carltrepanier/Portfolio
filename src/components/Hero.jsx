@@ -1,49 +1,35 @@
-/* eslint-disable no-unused-vars */
-import { motion } from "framer-motion";
-import { styles } from "../styles";
-import { ComputersCanvas } from "./canvas";
+import waves from '../assets/waves.svg';
 
-export default function Hero() {
+export default function Hero({ t }) {
 	return (
-		<section className="relative w-full h-screen mx-auto">
-			<div
-				className={`${styles.paddingX} absolute inset-0 top-[120px] max-w-7xl mx-auto flex flex-row items-start gap-5`}
-			>
-				<div className="flex flex-col justify-center items-center mt-5">
-					<div className="w-5 h-5 rounded-full bg-[#915eff]" />
-					<div className="w-1 h-40 sm:h-80 violet-gradient" />
+		<section className='relative isolate overflow-hidden'>
+			<img
+				src={waves}
+				alt=''
+				width='1000'
+				height='900'
+				className='hero-waves absolute -top-16 -right-72 -z-10 h-184 w-auto max-w-none opacity-45 sm:-right-40 sm:opacity-70 lg:-top-28 lg:-right-16 lg:h-232 lg:opacity-100'
+			/>
+			<div className='wrap hero-in flex min-h-[min(44rem,calc(100svh-11rem))] flex-col justify-center py-20'>
+				<h1 className='font-extrabold'>
+					<span className='block max-w-[11em] text-[clamp(2.75rem,7.4vw,5.75rem)] leading-[1.14] tracking-[-0.02em]'>
+						{t.hello} <span className='hero-name text-violet'>{t.name}</span>
+					</span>{' '}
+					<span className='mt-6 block text-2xl leading-tight font-semibold sm:text-3xl'>
+						{t.role}
+					</span>
+				</h1>
+				<p className='mt-4 max-w-136 text-lg text-[#dfd9ff] sm:text-xl'>
+					{t.lead}
+				</p>
+				<div className='mt-10 flex flex-wrap gap-4'>
+					<a href='#portfolio' className='button button-primary'>
+						{t.projects}
+					</a>
+					<a href='#contact' className='button button-secondary'>
+						{t.contact}
+					</a>
 				</div>
-
-				<div>
-					<h1 className={`${styles.heroHeadText} text-white`}>
-						Bonjour, je suis <span className="text-[#915eff]">Carl</span>
-					</h1>
-					<p className={`${styles.heroSubText} mt-2 text-white-100`}>
-						Développeur full-stack, sites web,{" "}
-						<br className="sm:block hidden" /> applications web et applications
-						mobiles.
-					</p>
-				</div>
-			</div>
-
-			<ComputersCanvas />
-
-			<div className="absolute xs:bottom-10 bottom-32 w-full flex justify-center items-center">
-				<a href="#a-propos">
-					<div className="w-[35px] h-[64px] rounded-3xl border-4 border-secondary flex justify-center items-start p-2">
-						<motion.div
-							initial="hidden"
-							whileInView="show"
-							animate={{ y: [0, 24, 0] }}
-							transition={{
-								duration: 1.5,
-								repeat: Infinity,
-								repeatType: "loop",
-							}}
-							className="w-3 h-3 bg-secondary rounded-full mb-1"
-						/>
-					</div>
-				</a>
 			</div>
 		</section>
 	);

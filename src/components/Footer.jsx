@@ -1,17 +1,24 @@
-import { motion } from 'framer-motion';
-import { fadeIn } from '../utils/motion';
+import { PROFILES } from '../content/site';
 
-export default function Footer() {
+export default function Footer({ t }) {
 	return (
-		<footer className='flex'>
-			<motion.p
-				variants={fadeIn('', '', 0.2, 1)}
-				initial='hidden'
-				whileInView='show'
-				className='mb-4 text-secondary text-[17px] max-w-3xl leading-[30px] mx-auto text-center'
-			>
-				&copy; {new Date().getFullYear()} Conception CT - Tous droits réservés
-			</motion.p>
+		<footer className='border-t border-line'>
+			<div className='wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-8 text-mist'>
+				<p suppressHydrationWarning>
+					© {new Date().getFullYear()} Carl Trépanier, Conception CT. {t.rights}.
+				</p>
+				<div className='flex flex-wrap gap-x-8'>
+					{PROFILES.map(({ name, url }) => (
+						<a key={name} href={url} target='_blank' rel='me noopener noreferrer' className='text-link'>
+							{name}
+							<span className='sr-only'> {t.newTab}</span>
+						</a>
+					))}
+					<a href='#' className='text-link'>
+						{t.top}
+					</a>
+				</div>
+			</div>
 		</footer>
 	);
 }
