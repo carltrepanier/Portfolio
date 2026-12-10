@@ -21,6 +21,13 @@ export const services = [
 		},
 	},
 	{
+		title: { fr: 'Optimisation de site de A à Z', en: 'End-to-end website optimization' },
+		text: {
+			fr: 'Un audit complet, puis les corrections : vitesse de chargement, accessibilité, sécurité, référencement sur Google, visibilité dans les réponses des outils IA et analyse des conversions.',
+			en: 'A full audit, then the fixes: loading speed, accessibility, security, Google rankings, visibility in the answers of AI tools and conversion analysis.',
+		},
+	},
+	{
 		title: { fr: 'Renfort de développement', en: 'Extra development capacity' },
 		text: {
 			fr: "Un développeur de plus quand votre équipe déborde ou qu'il vous manque une expertise.",
