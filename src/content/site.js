@@ -11,9 +11,9 @@ export const site = {
 	fr: {
 		path: '/',
 		meta: {
-			title: 'Carl Trépanier | Développeur web pigiste pour agences au Québec',
+			title: 'Carl Trépanier | Développeur web pigiste à Sherbrooke pour agences',
 			description:
-				"Développeur web pigiste pour les agences du Québec : sites WordPress, applications React, Laravel et Vue.js, maintenance et renfort sur vos mandats.",
+				"Développeur web pigiste à Sherbrooke, en sous-traitance pour les agences de l'Estrie et du Québec : sites WordPress, applications React, Next.js et Laravel, maintenance.",
 			imageAlt: 'Carl Trépanier, Conception CT',
 			locale: 'fr_CA',
 			jobTitle: 'Développeur web full-stack pigiste',
@@ -35,7 +35,7 @@ export const site = {
 			hello: 'Bonjour, je suis',
 			name: 'Carl Trépanier',
 			role: 'Développeur web pigiste pour agences',
-			lead: "Développeur full-stack, j'épaule les agences du Québec sur leurs sites WordPress et leurs applications web, du développement à la maintenance.",
+			lead: "Développeur full-stack basé à Sherbrooke, j'épaule les agences de l'Estrie et de partout au Québec sur leurs sites WordPress et leurs applications web, du développement à la maintenance.",
 			projects: 'Voir mes projets',
 			contact: 'Me contacter',
 		},
@@ -62,7 +62,7 @@ export const site = {
 		about: {
 			title: 'Qui suis-je ?',
 			paragraphs: [
-				"Je suis Carl Trépanier, développeur web full-stack pigiste sous le nom de Conception CT. Je suis à l'aise autant avec un site WordPress existant qu'avec une application bâtie en React, Next.js ou Laravel.",
+				"Je suis Carl Trépanier, développeur web full-stack pigiste à Sherbrooke, en Estrie, sous le nom de Conception CT. Je suis à l'aise autant avec un site WordPress existant qu'avec une application bâtie en React, Next.js ou Laravel.",
 				"J'apprends rapidement et je collabore étroitement avec mes clients pour créer des solutions efficaces, évolutives et conviviales qui règlent de vrais problèmes.",
 			],
 			techTitle: 'Technologies',
@@ -84,9 +84,9 @@ export const site = {
 	en: {
 		path: '/en/',
 		meta: {
-			title: 'Carl Trépanier | Freelance web developer for Quebec agencies',
+			title: 'Carl Trépanier | Freelance web developer in Sherbrooke for agencies',
 			description:
-				'Freelance web developer for Quebec agencies: WordPress sites, React, Laravel and Vue.js applications, maintenance and extra hands on your projects.',
+				'Freelance web developer in Sherbrooke, subcontracting for agencies in the Eastern Townships and across Quebec: WordPress sites, React, Next.js and Laravel applications, maintenance.',
 			imageAlt: 'Carl Trépanier, Conception CT',
 			locale: 'en_CA',
 			jobTitle: 'Freelance full-stack web developer',
@@ -108,7 +108,7 @@ export const site = {
 			hello: "Hi, I'm",
 			name: 'Carl Trépanier',
 			role: 'Freelance web developer for agencies',
-			lead: "I'm a full-stack developer who supports Quebec agencies on their WordPress sites and web applications, from development to maintenance.",
+			lead: "I'm a full-stack developer based in Sherbrooke who supports agencies in the Eastern Townships and across Quebec on their WordPress sites and web applications, from development to maintenance.",
 			projects: 'See my projects',
 			contact: 'Contact me',
 		},
@@ -139,7 +139,7 @@ export const site = {
 		about: {
 			title: 'Who am I?',
 			paragraphs: [
-				"I'm Carl Trépanier, a freelance full-stack web developer working as Conception CT. I'm as comfortable in an existing WordPress site as in an application built with React, Next.js or Laravel.",
+				"I'm Carl Trépanier, a freelance full-stack web developer in Sherbrooke, in the Eastern Townships, working as Conception CT. I'm as comfortable in an existing WordPress site as in an application built with React, Next.js or Laravel.",
 				'I learn quickly and work closely with my clients to build efficient, scalable and user-friendly solutions that solve real problems.',
 			],
 			techTitle: 'Technologies',
