@@ -2,6 +2,13 @@ import { PROFILES, SITE_URL, site } from './content/site';
 import { services } from './content/services';
 import { technologies } from './content/technologies';
 
+// Où je travaille : Sherbrooke, l'Estrie, puis tout le Québec à distance.
+const areaServed = (lang) => [
+	{ '@type': 'City', name: 'Sherbrooke' },
+	{ '@type': 'AdministrativeArea', name: lang === 'fr' ? 'Estrie' : 'Eastern Townships' },
+	{ '@type': 'AdministrativeArea', name: lang === 'fr' ? 'Québec' : 'Quebec' },
+];
+
 // Décrit la page et la personne aux moteurs (schema.org). Seulement des faits visibles sur le site.
 export function structuredData(lang) {
 	const { meta, path } = site[lang];
@@ -39,6 +46,12 @@ export function structuredData(lang) {
 				url: `${SITE_URL}/`,
 				jobTitle: meta.jobTitle,
 				description: meta.description,
+				address: {
+					'@type': 'PostalAddress',
+					addressLocality: 'Sherbrooke',
+					addressRegion: 'QC',
+					addressCountry: 'CA',
+				},
 				sameAs: PROFILES.map((profile) => profile.url),
 				knowsAbout: technologies.map((technology) => technology.name),
 				makesOffer: services.map(({ title, text }) => ({
@@ -47,7 +60,7 @@ export function structuredData(lang) {
 						'@type': 'Service',
 						name: title[lang],
 						description: text[lang],
-						areaServed: { '@type': 'AdministrativeArea', name: lang === 'fr' ? 'Québec' : 'Quebec' },
+						areaServed: areaServed(lang),
 					},
 				})),
 			},

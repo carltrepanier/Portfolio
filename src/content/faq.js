@@ -10,8 +10,8 @@ export const faq = [
 			en: 'What work can an agency hand you?',
 		},
 		answer: {
-			fr: "Le développement d'un site WordPress ou Next.js, une application web ou mobile, la maintenance de sites existants ou un renfort ponctuel pour votre équipe. Je travaille comme développeur web pigiste.",
-			en: 'Building a WordPress or Next.js site, a web or mobile application, maintaining existing sites, or short-term support for your team. I work as a freelance web developer.',
+			fr: "Le développement d'un site WordPress ou Next.js, une application web ou mobile, la maintenance de sites existants ou un renfort ponctuel pour votre équipe. Je travaille comme développeur web pigiste, en sous-traitance pour les agences.",
+			en: 'Building a WordPress or Next.js site, a web or mobile application, maintaining existing sites, or short-term support for your team. I work as a freelance web developer, subcontracting for agencies.',
 		},
 	},
 	{
@@ -30,8 +30,18 @@ export const faq = [
 			en: 'Which technologies do you work with?',
 		},
 		answer: {
-			fr: 'WordPress et PHP pour les sites, Laravel, Vue.js, React, Next.js et Node.js pour les applications, et Payload comme gestionnaire de contenu avec Next.js.',
-			en: 'WordPress and PHP for websites, Laravel, Vue.js, React, Next.js and Node.js for applications, and Payload as the content management system with Next.js.',
+			fr: 'WordPress et PHP pour les sites, Laravel, Vue.js, React, Next.js et Node.js pour les applications, et Payload avec PostgreSQL comme gestionnaire de contenu avec Next.js.',
+			en: 'WordPress and PHP for websites, Laravel, Vue.js, React, Next.js and Node.js for applications, and Payload with PostgreSQL as the content management system with Next.js.',
+		},
+	},
+	{
+		question: {
+			fr: 'Où êtes-vous situé ?',
+			en: 'Where are you based?',
+		},
+		answer: {
+			fr: "Je suis basé à Sherbrooke, en Estrie. Je travaille à distance avec des agences de partout au Québec.",
+			en: "I'm based in Sherbrooke, in Quebec's Eastern Townships. I work remotely with agencies across Quebec.",
 		},
 	},
 	{
